@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/book",
+      "destination": "https://book.rjsbackyardpartyco.com/catalog",
+      "permanent": false
+    },
+    {
+      "source": "/book/",
+      "destination": "https://book.rjsbackyardpartyco.com/catalog",
+      "permanent": false
+    }
+  ]
+}
