@@ -560,6 +560,229 @@
       .qty-control { justify-content:flex-start; }
     }
 
+
+    /* Rolling Google reviews — plain CSS marquee, two identical groups so -50% loops cleanly */
+    .reviews {
+      background: var(--black);
+      color: #fff;
+      padding: 28px 0 32px;
+      border-top: 6px solid var(--teal);
+      border-bottom: 6px solid var(--orange);
+      overflow: hidden;
+    }
+    .reviews-head {
+      max-width: 1160px;
+      margin: 0 auto 18px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+    .reviews-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+    .reviews-score {
+      margin: 0;
+      font-family: Impact, "Arial Black", "Trebuchet MS", sans-serif;
+      font-size: 3rem;
+      line-height: 1;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .reviews-stars {
+      margin: 0;
+      font-size: 1.55rem;
+      line-height: 1;
+      letter-spacing: 3px;
+      color: #f5b400;
+    }
+    .reviews-count {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .reviews-all {
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      border-bottom: 3px solid var(--teal);
+      padding-bottom: 2px;
+    }
+    .reviews-all:hover, .reviews-all:focus { color: var(--orange); }
+    .reviews-all:focus-visible, .reviews-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .reviews-viewport { overflow: hidden; width: 100%; }
+    .reviews-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: reviews-scroll 55s linear infinite;
+    }
+    .reviews-group { display: flex; flex: 0 0 auto; align-items: stretch; gap: 18px; padding-right: 18px; }
+    @keyframes reviews-scroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+    .reviews-viewport:hover .reviews-track,
+    .reviews-viewport:focus-within .reviews-track,
+    .reviews-track.is-paused { animation-play-state: paused; }
+    .reviews-card {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+      width: 340px;
+      box-sizing: border-box;
+      background: #fff;
+      color: var(--black);
+      border-top: 5px solid var(--teal);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      box-shadow: 6px 6px 0 var(--orange);
+      text-decoration: none;
+    }
+    .reviews-card-stars {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      line-height: 1;
+      letter-spacing: 2px;
+      color: #f5b400;
+    }
+    .reviews-text {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      font-weight: 700;
+      color: #1d1d1d;
+    }
+    .reviews-foot { margin-top: auto; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .reviews-name {
+      margin: 0;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .reviews-src { margin: 0; font-size: .82rem; font-weight: 800; color: #555; white-space: nowrap; }
+    @media (prefers-reduced-motion: reduce) {
+      .reviews-track { animation: none !important; transform: none !important; }
+      .reviews-viewport { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+      .reviews-group[aria-hidden="true"] { display: none; }
+      .reviews-card { scroll-snap-align: start; }
+    }
+    @media (max-width: 700px) {
+      .reviews { padding: 20px 0 22px; }
+      .reviews-head { padding: 0 16px; }
+      .reviews-score { font-size: 2.5rem; }
+      .reviews-stars { font-size: 1.25rem; }
+      .reviews-count { font-size: 1.05rem; }
+      .reviews-card { width: min(78vw, 300px); }
+      .reviews-text { font-size: .98rem; }
+    }
+
+    /* Stronger contrast and section separation, same brand colors */
+    .hero {
+      padding: 88px 20px 96px;
+      border-bottom: 8px solid var(--orange);
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      text-shadow: 6px 6px 0 rgba(0,0,0,.55);
+    }
+    .hero p {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .banner {
+      font-size: 1.2rem;
+      padding: 20px;
+      background: var(--teal-dark);
+      letter-spacing: 1.4px;
+    }
+    h2 { font-size: clamp(2.4rem, 5.8vw, 4.4rem); }
+    .section-title p {
+      color: var(--black);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .section-title h2 { display: block; }
+    .section-title h2::after {
+      content: "";
+      display: block;
+      width: 92px;
+      height: 7px;
+      margin: 14px auto 0;
+      background: linear-gradient(90deg, var(--teal), var(--orange));
+      border-radius: 999px;
+    }
+    .contact-card .section-title h2::after { margin-left: 0; margin-right: auto; }
+    .card h3 {
+      font-size: 1.42rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .35px;
+    }
+    .price { font-size: 2.55rem; }
+    .small { color: #1d1d1d; font-size: 1.06rem; font-weight: 700; }
+    .card p > strong {
+      display: inline-block;
+      color: #fff;
+      background: var(--orange-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: .5px;
+      font-size: .95rem;
+    }
+    #rentals { background: #fff; }
+    #packages.highlight {
+      background:
+        linear-gradient(180deg, rgba(15,159,164,.28), rgba(245,130,24,.18)),
+        #fff;
+      border-top: 8px solid var(--teal);
+      border-bottom: 8px solid var(--orange);
+    }
+    #build-rental {
+      background: #fff;
+      border-bottom: 8px solid var(--black);
+    }
+    .builder-heading {
+      font-size: 1.45rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+    .details-band {
+      background: var(--light-teal);
+      border-bottom: 8px solid var(--teal);
+    }
+    .feature-panel h2 {
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      text-shadow: 4px 4px 0 rgba(245,130,24,.55);
+    }
+    .feature-panel p { font-size: 1.14rem; color: #fff; font-weight: 700; }
+    .checklist li { font-size: 1.1rem; background: #fff; }
+    #how-it-works {
+      background: #fff8ef;
+      border-bottom: 8px solid var(--orange);
+    }
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+    .step p { font-size: 1.1rem; color: #1d1d1d; font-weight: 700; }
+    .step::before { width: 52px; height: 52px; font-size: 1.4rem; }
+    #contact { background: #fff; border-bottom: 8px solid var(--teal); }
+    .contact-card p, .quote-box p { font-size: 1.12rem; }
+    .contact-card p { font-weight: 700; color: var(--black); }
+
   </style>
 </head>
 <body>
@@ -570,6 +793,7 @@
         <span>RJ's Backyard<small>Party Co. LLC</small></span>
       </a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#reviews">Reviews</a>
         <a href="#rentals">Rentals</a>
         <a href="#packages">Packages</a>
         <a href="#how-it-works">How It Works</a>
@@ -600,6 +824,124 @@
 
     <div class="banner">Local • Friendly • Professional • Credit / Debit Only</div>
 
+    <section class="reviews" id="reviews" aria-label="Google reviews">
+      <div class="reviews-head">
+        <div class="reviews-summary">
+          <p class="reviews-score">5.0</p>
+          <p class="reviews-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+          <p class="reviews-count">Rated 5.0 on Google</p>
+        </div>
+        <a class="reviews-all" href="https://www.google.com/maps/place/RJ%27s+Backyard+Party+Co.+LLC/@34.7873844,-87.0118636,17z/data=!3m1!4b1!4m6!3m5!1s0xbc116b0bb6e17bf:0xdc503d81f5580c61!8m2!3d34.7873844!4d-87.0118636!16s%2Fg%2F11m_3byywv" target="_blank" rel="noopener">Read our Google reviews</a>
+      </div>
+      <div class="reviews-viewport">
+        <div class="reviews-track">
+          <div class="reviews-group">
+          <a class="reviews-card" href="https://www.google.com/maps/place/RJ%27s+Backyard+Party+Co.+LLC/@34.7873844,-87.0118636,17z/data=!3m1!4b1!4m6!3m5!1s0xbc116b0bb6e17bf:0xdc503d81f5580c61!8m2!3d34.7873844!4d-87.0118636!16s%2Fg%2F11m_3byywv" target="_blank" rel="noopener">
+            <p class="reviews-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="reviews-text">We used this company for our grandson’s wedding and were completely satisfied with their service .  They were easy to communicate with and responded to my questions very quickly.   They had good prices and the equipment they sent was very nice. We would definitely use them again.</p>
+            <div class="reviews-foot">
+              <p class="reviews-name">Camille Buckner</p>
+              <p class="reviews-src">Google review</p>
+            </div>
+          </a>
+          <a class="reviews-card" href="https://www.google.com/maps/place/RJ%27s+Backyard+Party+Co.+LLC/@34.7873844,-87.0118636,17z/data=!3m1!4b1!4m6!3m5!1s0xbc116b0bb6e17bf:0xdc503d81f5580c61!8m2!3d34.7873844!4d-87.0118636!16s%2Fg%2F11m_3byywv" target="_blank" rel="noopener">
+            <p class="reviews-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="reviews-text">I found this company on FB marketplace and it was a great experience from the moment I got in contact with Roger!! They were so great to work with and followed through with everything we talked about. Their prices were great, too! I talked to Savannah and then we met Roger and he was just such a nice guy!!! Great to work with them! I will definitely call them in the future for our event needs!!</p>
+            <div class="reviews-foot">
+              <p class="reviews-name">Hope Cheshier</p>
+              <p class="reviews-src">Google review</p>
+            </div>
+          </a>
+          <a class="reviews-card" href="https://www.google.com/maps/place/RJ%27s+Backyard+Party+Co.+LLC/@34.7873844,-87.0118636,17z/data=!3m1!4b1!4m6!3m5!1s0xbc116b0bb6e17bf:0xdc503d81f5580c61!8m2!3d34.7873844!4d-87.0118636!16s%2Fg%2F11m_3byywv" target="_blank" rel="noopener">
+            <p class="reviews-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="reviews-text">I rented tables, chairs, and linens for a baby shower, and I couldn’t have been happier with my experience! Everything turned out beautifully, and it was one less thing I had to worry about while preparing for such a special day. The tables and chairs were perfect for our celebration, and they made the delivery process so easy! Will definitely be using them again for future events!</p>
+            <div class="reviews-foot">
+              <p class="reviews-name">Kaitlyn Morton</p>
+              <p class="reviews-src">Google review</p>
+            </div>
+          </a>
+          <a class="reviews-card" href="https://www.google.com/maps/place/RJ%27s+Backyard+Party+Co.+LLC/@34.7873844,-87.0118636,17z/data=!3m1!4b1!4m6!3m5!1s0xbc116b0bb6e17bf:0xdc503d81f5580c61!8m2!3d34.7873844!4d-87.0118636!16s%2Fg%2F11m_3byywv" target="_blank" rel="noopener">
+            <p class="reviews-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="reviews-text">Great experience working with them! Can’t wait to book again!</p>
+            <div class="reviews-foot">
+              <p class="reviews-name">terre stewart</p>
+              <p class="reviews-src">Google review</p>
+            </div>
+          </a>
+          <a class="reviews-card" href="https://www.google.com/maps/place/RJ%27s+Backyard+Party+Co.+LLC/@34.7873844,-87.0118636,17z/data=!3m1!4b1!4m6!3m5!1s0xbc116b0bb6e17bf:0xdc503d81f5580c61!8m2!3d34.7873844!4d-87.0118636!16s%2Fg%2F11m_3byywv" target="_blank" rel="noopener">
+            <p class="reviews-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="reviews-text">Affordable and great to work with! I would highly recommend and will definitely  be using again!</p>
+            <div class="reviews-foot">
+              <p class="reviews-name">Nancy pierce</p>
+              <p class="reviews-src">Google review</p>
+            </div>
+          </a>
+          </div>
+          <div class="reviews-group" aria-hidden="true">
+          <a class="reviews-card" href="https://www.google.com/maps/place/RJ%27s+Backyard+Party+Co.+LLC/@34.7873844,-87.0118636,17z/data=!3m1!4b1!4m6!3m5!1s0xbc116b0bb6e17bf:0xdc503d81f5580c61!8m2!3d34.7873844!4d-87.0118636!16s%2Fg%2F11m_3byywv" target="_blank" rel="noopener" tabindex="-1">
+            <p class="reviews-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="reviews-text">We used this company for our grandson’s wedding and were completely satisfied with their service .  They were easy to communicate with and responded to my questions very quickly.   They had good prices and the equipment they sent was very nice. We would definitely use them again.</p>
+            <div class="reviews-foot">
+              <p class="reviews-name">Camille Buckner</p>
+              <p class="reviews-src">Google review</p>
+            </div>
+          </a>
+          <a class="reviews-card" href="https://www.google.com/maps/place/RJ%27s+Backyard+Party+Co.+LLC/@34.7873844,-87.0118636,17z/data=!3m1!4b1!4m6!3m5!1s0xbc116b0bb6e17bf:0xdc503d81f5580c61!8m2!3d34.7873844!4d-87.0118636!16s%2Fg%2F11m_3byywv" target="_blank" rel="noopener" tabindex="-1">
+            <p class="reviews-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="reviews-text">I found this company on FB marketplace and it was a great experience from the moment I got in contact with Roger!! They were so great to work with and followed through with everything we talked about. Their prices were great, too! I talked to Savannah and then we met Roger and he was just such a nice guy!!! Great to work with them! I will definitely call them in the future for our event needs!!</p>
+            <div class="reviews-foot">
+              <p class="reviews-name">Hope Cheshier</p>
+              <p class="reviews-src">Google review</p>
+            </div>
+          </a>
+          <a class="reviews-card" href="https://www.google.com/maps/place/RJ%27s+Backyard+Party+Co.+LLC/@34.7873844,-87.0118636,17z/data=!3m1!4b1!4m6!3m5!1s0xbc116b0bb6e17bf:0xdc503d81f5580c61!8m2!3d34.7873844!4d-87.0118636!16s%2Fg%2F11m_3byywv" target="_blank" rel="noopener" tabindex="-1">
+            <p class="reviews-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="reviews-text">I rented tables, chairs, and linens for a baby shower, and I couldn’t have been happier with my experience! Everything turned out beautifully, and it was one less thing I had to worry about while preparing for such a special day. The tables and chairs were perfect for our celebration, and they made the delivery process so easy! Will definitely be using them again for future events!</p>
+            <div class="reviews-foot">
+              <p class="reviews-name">Kaitlyn Morton</p>
+              <p class="reviews-src">Google review</p>
+            </div>
+          </a>
+          <a class="reviews-card" href="https://www.google.com/maps/place/RJ%27s+Backyard+Party+Co.+LLC/@34.7873844,-87.0118636,17z/data=!3m1!4b1!4m6!3m5!1s0xbc116b0bb6e17bf:0xdc503d81f5580c61!8m2!3d34.7873844!4d-87.0118636!16s%2Fg%2F11m_3byywv" target="_blank" rel="noopener" tabindex="-1">
+            <p class="reviews-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="reviews-text">Great experience working with them! Can’t wait to book again!</p>
+            <div class="reviews-foot">
+              <p class="reviews-name">terre stewart</p>
+              <p class="reviews-src">Google review</p>
+            </div>
+          </a>
+          <a class="reviews-card" href="https://www.google.com/maps/place/RJ%27s+Backyard+Party+Co.+LLC/@34.7873844,-87.0118636,17z/data=!3m1!4b1!4m6!3m5!1s0xbc116b0bb6e17bf:0xdc503d81f5580c61!8m2!3d34.7873844!4d-87.0118636!16s%2Fg%2F11m_3byywv" target="_blank" rel="noopener" tabindex="-1">
+            <p class="reviews-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="reviews-text">Affordable and great to work with! I would highly recommend and will definitely  be using again!</p>
+            <div class="reviews-foot">
+              <p class="reviews-name">Nancy pierce</p>
+              <p class="reviews-src">Google review</p>
+            </div>
+          </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      (function () {
+        var viewport = document.querySelector(".reviews-viewport");
+        var track = document.querySelector(".reviews-track");
+        if (!viewport || !track) return;
+        var timer = null;
+        viewport.addEventListener("touchstart", function () {
+          clearTimeout(timer);
+          track.classList.add("is-paused");
+        }, { passive: true });
+        function resume() {
+          clearTimeout(timer);
+          timer = setTimeout(function () { track.classList.remove("is-paused"); }, 1500);
+        }
+        viewport.addEventListener("touchend", resume, { passive: true });
+        viewport.addEventListener("touchcancel", resume, { passive: true });
+      })();
+    </script>
+
+
     <section id="rentals">
       <div class="container">
         <div class="section-title">
@@ -618,14 +960,14 @@
             <div class="icon">▭</div>
             <h3>Rectangular Tables</h3>
             <div class="price">$12</div>
-            <p class="small">6-foot tables that seat approximately 8–10 guests.</p>
+            <p class="small">6-foot tables that seat approximately 6 to 8 guests.</p>
             <a class="button book-item" href="https://book.rjsbackyardpartyco.com/catalog/6-rectangular-table">Book Now</a>
           </div>
           <div class="card">
             <div class="icon">○</div>
             <h3>Round Tables</h3>
             <div class="price">$14</div>
-            <p class="small">60-inch round tables that seat approximately 8–10 guests.</p>
+            <p class="small">60-inch round tables that seat approximately 6 to 8 guests.</p>
             <a class="button book-item" href="https://book.rjsbackyardpartyco.com/catalog/60-round-table-seats-8-10">Book Now</a>
           </div>
           <div class="card">
@@ -784,7 +1126,7 @@
       </div>
     </section>
 
-    <section class="highlight">
+    <section class="details-band" aria-label="Rental details">
       <div class="container split">
         <div class="feature-panel">
           <div class="eyebrow">Easy Event Rentals</div>
